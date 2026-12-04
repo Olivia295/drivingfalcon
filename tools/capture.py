@@ -34,30 +34,36 @@ def make_game(cols, rows, seed, zen=False):
 
 
 class Painter:
-    def __init__(self):
-        self.font = ImageFont.truetype(FONT_PATH, 13)
+    """Paints a game Canvas cell by cell. The default 8×16 cell suits the README; tools/video.py
+    passes bigger cells (the Menlo size scales with the cell width) to stay sharp at 1080p."""
+
+    def __init__(self, cw=CW, ch=CH):
+        self.cw, self.ch = cw, ch
+        self.font = ImageFont.truetype(FONT_PATH, round(13 * cw / CW))
+        self.dy = round(ch / CH)
         self.cache = {}
 
     def glyph(self, ch, fg):
         key = (ch, fg)
         if key not in self.cache:
-            im = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
-            ImageDraw.Draw(im).text((0, 1), ch, font=self.font, fill=fg)
+            im = Image.new("RGBA", (self.cw, self.ch), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((0, self.dy), ch, font=self.font, fill=fg)
             self.cache[key] = im
         return self.cache[key]
 
     def paint(self, cv, fg_default):
-        im = Image.new("RGB", (cv.w * CW, cv.h * CH))
+        cw, chh = self.cw, self.ch
+        im = Image.new("RGB", (cv.w * cw, cv.h * chh))
         d = ImageDraw.Draw(im)
         for y in range(cv.h):
             for x in range(cv.w):
                 bg, ch, fg = cv.bg[y][x], cv.ch[y][x], cv.fg[y][x] or fg_default
-                x0, y0 = x * CW, y * CH
-                d.rectangle([x0, y0, x0 + CW - 1, y0 + CH - 1], fill=bg)
+                x0, y0 = x * cw, y * chh
+                d.rectangle([x0, y0, x0 + cw - 1, y0 + chh - 1], fill=bg)
                 if ch == "▀":
-                    d.rectangle([x0, y0, x0 + CW - 1, y0 + CH // 2 - 1], fill=fg)
+                    d.rectangle([x0, y0, x0 + cw - 1, y0 + chh // 2 - 1], fill=fg)
                 elif ch == "▄":
-                    d.rectangle([x0, y0 + CH // 2, x0 + CW - 1, y0 + CH - 1], fill=fg)
+                    d.rectangle([x0, y0 + chh // 2, x0 + cw - 1, y0 + chh - 1], fill=fg)
                 elif ch != " ":
                     im.paste(self.glyph(ch, fg), (x0, y0), self.glyph(ch, fg))
         return im

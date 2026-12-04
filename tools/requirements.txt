@@ -1,0 +1,5 @@
+# Only for the scripts in tools/ (README screenshots, demo GIF, promo videos).
+# The game itself, drivingfalcon.py, is stdlib-only and needs none of this.
+# Also needs ffmpeg with libx264 and aac on PATH (brew install ffmpeg).
+Pillow>=10
+numpy>=1.24
