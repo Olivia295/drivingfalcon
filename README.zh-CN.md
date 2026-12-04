@@ -225,6 +225,12 @@ cd drivingfalcon
 python3 drivingfalcon.py
 ```
 
+**从克隆目录运行。** 在 macOS 上，到访达里双击 `start.command`，它会打开终端并启动游戏。在命令行里，`./start.sh` 效果相同，并会把参数原样传给游戏（例如 `./start.sh --zen`）。它会先检查 Python 3.8+，除此之外什么都不需要。
+
+```bash
+./start.sh
+```
+
 README 里的截图和 GIF 都由 `tools/capture.py` 从真实的游戏画面渲染而来。它在后台无界面运行游戏，需要 [Pillow](https://pypi.org/project/pillow/) 和 `ffmpeg`：
 
 ```bash
@@ -234,6 +240,8 @@ python3 tools/capture.py
 ```text
 drivingfalcon/
 ├── drivingfalcon.py      # 整个游戏
+├── start.command         # 双击启动（macOS）
+├── start.sh              # 启动脚本：检查 Python 后运行游戏
 ├── tools/capture.py      # 渲染 docs/assets/*.png 和 demo.gif
 ├── docs/assets/          # README 图片
 ├── README.md

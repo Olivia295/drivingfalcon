@@ -225,6 +225,12 @@ cd drivingfalcon
 python3 drivingfalcon.py
 ```
 
+**Run from a clone.** On macOS, double-click `start.command` in Finder: it opens Terminal and starts the game. From a shell, `./start.sh` does the same and passes options through (for example `./start.sh --zen`). It checks for Python 3.8+ first and needs nothing else.
+
+```bash
+./start.sh
+```
+
 The README screenshots and GIF are rendered from real game frames by `tools/capture.py`. It runs the game headless and needs [Pillow](https://pypi.org/project/pillow/) and `ffmpeg`:
 
 ```bash
@@ -234,6 +240,8 @@ python3 tools/capture.py
 ```text
 drivingfalcon/
 ├── drivingfalcon.py      # the whole game
+├── start.command         # double-click launcher (macOS)
+├── start.sh              # launcher: checks Python, runs the game
 ├── tools/capture.py      # renders docs/assets/*.png and demo.gif
 ├── docs/assets/          # README images
 ├── README.md
